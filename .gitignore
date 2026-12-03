@@ -31,6 +31,7 @@ weights/*
 outputs/*
 !outputs/.gitkeep
 runs/
+ppt_master_projects/
 
 # OS
 .DS_Store
