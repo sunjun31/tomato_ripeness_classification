@@ -78,13 +78,33 @@ def main() -> None:
     val_metrics = best_model.val(data=str(args.data), imgsz=args.imgsz, device=args.device, plots=True)
 
     per_class = {}
+    has_seg = hasattr(val_metrics, "seg") and val_metrics.seg is not None
     for idx, cname in enumerate(CLASS_NAMES):
         ap50 = float(val_metrics.box.ap50[idx]) if idx < len(val_metrics.box.ap50) else 0.0
         ap = float(val_metrics.box.ap[idx]) if idx < len(val_metrics.box.ap) else 0.0
-        per_class[cname] = {
-            "ap50": round(ap50, 4),
-            "ap50_95": round(ap, 4),
+        entry = {
+            "box_ap50": round(ap50, 4),
+            "box_ap50_95": round(ap, 4),
         }
+        if has_seg:
+            seg_ap50 = float(val_metrics.seg.ap50[idx]) if idx < len(val_metrics.seg.ap50) else 0.0
+            seg_ap = float(val_metrics.seg.ap[idx]) if idx < len(val_metrics.seg.ap) else 0.0
+            entry["mask_ap50"] = round(seg_ap50, 4)
+            entry["mask_ap50_95"] = round(seg_ap, 4)
+        per_class[cname] = entry
+
+    metrics_dict = {
+        "precision": round(float(val_metrics.box.mp), 4),
+        "recall": round(float(val_metrics.box.mr), 4),
+        "mAP50": round(float(val_metrics.box.map50), 4),
+        "mAP50_95": round(float(val_metrics.box.map), 4),
+        "per_class": per_class,
+    }
+    if has_seg:
+        metrics_dict["mask_precision"] = round(float(val_metrics.seg.mp), 4)
+        metrics_dict["mask_recall"] = round(float(val_metrics.seg.mr), 4)
+        metrics_dict["mask_mAP50"] = round(float(val_metrics.seg.map50), 4)
+        metrics_dict["mask_mAP50_95"] = round(float(val_metrics.seg.map), 4)
 
     summary = {
         "model": args.model,
@@ -93,13 +113,7 @@ def main() -> None:
         "imgsz": args.imgsz,
         "device": args.device,
         "best_weights": str(exported_best),
-        "metrics": {
-            "precision": round(float(val_metrics.box.mp), 4),
-            "recall": round(float(val_metrics.box.mr), 4),
-            "mAP50": round(float(val_metrics.box.map50), 4),
-            "mAP50_95": round(float(val_metrics.box.map), 4),
-            "per_class": per_class,
-        },
+        "metrics": metrics_dict,
         "speed_ms": {k: round(float(v), 2) for k, v in val_metrics.speed.items()},
     }
     summary_path = out_project / f"{args.name}_metrics.json"
