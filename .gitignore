@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Data, weights, and generated outputs
+data/raw/*
+!data/raw/.gitkeep
+!data/raw/laboro_tomato/
+data/raw/laboro_tomato/*
+!data/raw/laboro_tomato/.gitkeep
+
+data/processed/*
+!data/processed/.gitkeep
+
+weights/*
+!weights/.gitkeep
+*.pt
+*.pth
+*.onnx
+*.joblib
+
+outputs/*
+!outputs/.gitkeep
+runs/
+
+# OS
+.DS_Store
+Thumbs.db

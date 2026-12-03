@@ -1,0 +1,9 @@
+# Laboro Tomato - Cherry Tomato (l_*) Ripeness Detection / Segmentation
+path: ../data/processed/yolo_cherry
+train: images/train
+val: images/val
+
+names:
+  0: l_green
+  1: l_half_ripened
+  2: l_fully_ripened
