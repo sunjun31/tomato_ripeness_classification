@@ -6,15 +6,13 @@ pandas>=2.2.0
 pyyaml>=6.0.1
 tqdm>=4.66.0
 
-# Visualization
+# Visualization & Evaluation Metrics
 matplotlib>=3.9.0
 seaborn>=0.13.0
-
-# Traditional ML Baseline
 scikit-learn>=1.5.0
 
-# Deep Learning (YOLO Detection / Segmentation)
+# Deep Learning (YOLO11s Detection + PyTorch FanQie-Net)
 ultralytics>=8.3.0
 
-# Interactive Demo (Optional)
+# Interactive Web UI
 streamlit>=1.38.0

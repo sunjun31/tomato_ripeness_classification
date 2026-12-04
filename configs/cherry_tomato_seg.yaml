@@ -1,9 +1,0 @@
-# Laboro Tomato - Cherry Tomato (l_*) Instance Segmentation
-path: ../data/processed/yolo_cherry_seg
-train: images/train
-val: images/val
-
-names:
-  0: l_green
-  1: l_half_ripened
-  2: l_fully_ripened

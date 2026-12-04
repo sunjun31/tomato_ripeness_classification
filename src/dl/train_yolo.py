@@ -7,7 +7,7 @@ Domain-specific choices for ripeness detection:
     robustness against greenhouse lighting, shadow, and glare.
 
 Usage:
-  python -m src.dl.train_yolo --model yolo11n.pt --epochs 60 --imgsz 640
+  python -m src.dl.train_yolo --model weights/yolo11s.pt --epochs 60 --imgsz 640
 """
 
 from __future__ import annotations
@@ -25,14 +25,14 @@ from src.data.common import CLASS_NAMES, PROJECT_ROOT
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Train YOLO11 cherry tomato ripeness detector.")
-    parser.add_argument("--model", type=str, default="yolo11n.pt", help="Pretrained YOLO checkpoint.")
+    parser.add_argument("--model", type=str, default="weights/yolo11s.pt", help="Pretrained YOLO checkpoint.")
     parser.add_argument("--data", type=Path, default=PROJECT_ROOT / "configs" / "cherry_tomato.yaml")
     parser.add_argument("--epochs", type=int, default=60)
     parser.add_argument("--imgsz", type=int, default=640)
-    parser.add_argument("--batch", type=int, default=16)
+    parser.add_argument("--batch", type=int, default=12)
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--patience", type=int, default=20)
-    parser.add_argument("--name", type=str, default="yolo11n_cherry")
+    parser.add_argument("--name", type=str, default="yolo11s_cherry")
     parser.add_argument("--device", type=str, default="0" if torch.cuda.is_available() else "cpu")
     args = parser.parse_args()
 

@@ -33,6 +33,7 @@ outputs/*
 runs/
 ppt_master_projects/
 
-# OS
+# OS & Office temp files
 .DS_Store
 Thumbs.db
+~$*

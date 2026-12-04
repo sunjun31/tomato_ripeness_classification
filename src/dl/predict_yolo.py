@@ -6,7 +6,7 @@ Produces:
   - Structured JSON summary (`outputs/dl/val_predictions_summary.json`)
 
 Usage:
-  python -m src.dl.predict_yolo --weights weights/yolo11n_cherry_best.pt
+  python -m src.dl.predict_yolo --weights weights/yolo11s_cherry_best.pt
 """
 
 from __future__ import annotations
@@ -72,7 +72,7 @@ def annotate_image(bgr, result, max_side: int = 1200):
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run YOLO11 cherry tomato inference.")
-    parser.add_argument("--weights", type=Path, default=PROJECT_ROOT / "weights" / "yolo11n_cherry_best.pt")
+    parser.add_argument("--weights", type=Path, default=PROJECT_ROOT / "weights" / "yolo11s_cherry_best.pt")
     parser.add_argument("--source", type=Path, default=DEFAULT_YOLO_DIR / "images" / "val")
     parser.add_argument("--out-dir", type=Path, default=PROJECT_ROOT / "outputs" / "dl")
     parser.add_argument("--conf", type=float, default=0.30)
